@@ -308,36 +308,36 @@
   resolved "https://registry.yarnpkg.com/@tryghost/errors/-/errors-3.4.5.tgz#cc25a01f9edb541947b7aea647ba52e8e88b7872"
   integrity sha512-5yX4K5TZmtz2MJzYWFIUY1Ls0+TvZ6hC331xgq/yUzp7USXL2KfWOJ1+ih8Wlp8bhv0NrozsixgV/O5YoYvUHg==
 
-"@tryghost/mongo-knex@^0.11.2":
-  version "0.11.2"
-  resolved "https://registry.yarnpkg.com/@tryghost/mongo-knex/-/mongo-knex-0.11.2.tgz#1ae8bd18fb4b4005f85f4a076b27cdb5996055e3"
-  integrity sha512-0l7L/J609p+12+rA15Muya1JoIeSfBxIUZRB2FfROtJ2U+FTEOzZ/c0HgxB8eAArJMW2VXECmLCAbNUwygRzfg==
+"@tryghost/mongo-knex@^0.13.1":
+  version "0.13.1"
+  resolved "https://registry.yarnpkg.com/@tryghost/mongo-knex/-/mongo-knex-0.13.1.tgz#5dc2f2290ddd2ecff9f7dae4fbefcdfcad1798f0"
+  integrity sha512-uSj14ye4wn0RjKtxcI8/gDECjK8cbRD7YxUl4+OP1GyyzhrUcGPpZcthW3tAQ7TUFS6r+03mjStw5Jrx7Yy2kA==
   dependencies:
     debug "4.4.3"
     lodash "4.18.1"
 
-"@tryghost/mongo-utils@^0.6.6":
-  version "0.6.6"
-  resolved "https://registry.yarnpkg.com/@tryghost/mongo-utils/-/mongo-utils-0.6.6.tgz#50ea82d15d90811cfd9ecbf77fb0132017e3b7a6"
-  integrity sha512-CeWSgFKfUhFqD/dk22zEugawFdzVpa9avRgzFExbogiIFmNOfMOuD4G12/GUwFYOGjyCRAdQyKp8xgWSF97SRg==
+"@tryghost/mongo-utils@^0.7.1":
+  version "0.7.1"
+  resolved "https://registry.yarnpkg.com/@tryghost/mongo-utils/-/mongo-utils-0.7.1.tgz#e1eaf02b4ef8d28dcebd054cf5649581d3730855"
+  integrity sha512-Y/7CCJlDIARjBzTV86g0AN2k9gkhQjzJSUK13Y52f3jAedynwPo/JFs0IOTGIBMr5slIVzOT0Ggb7FtkDZQRww==
   dependencies:
     lodash "4.18.1"
 
-"@tryghost/nql-lang@^0.7.0":
-  version "0.7.0"
-  resolved "https://registry.yarnpkg.com/@tryghost/nql-lang/-/nql-lang-0.7.0.tgz#4cfc14a7e99f7e916c186498877f06031f24e883"
-  integrity sha512-S3P66JRL7kiKhYR7VnYC5S5xnkKqS+A5aW60nCGi/lraAhk/G5+xmPisztQiJWbHxM1odIagt2GpDMbKCDXT2w==
+"@tryghost/nql-lang@^0.8.2":
+  version "0.8.2"
+  resolved "https://registry.yarnpkg.com/@tryghost/nql-lang/-/nql-lang-0.8.2.tgz#dadf3f9247d6c6553b568b713da45791e0f0153a"
+  integrity sha512-8oMRGtLvjJveSUXmL2wLskvZ78puZOlS6Vdqu7CokuzjkCDyNECcEJSKOseAz9wWV5C8UOxucjrhBEfi/Z57rw==
   dependencies:
     luxon "3.7.2"
 
-"@tryghost/nql@^0.13.4":
-  version "0.13.4"
-  resolved "https://registry.yarnpkg.com/@tryghost/nql/-/nql-0.13.4.tgz#d778251308cc5838a138c64d9c229376e67b04bf"
-  integrity sha512-XE3lEpkqZM3ueOyKz5suwb2W4muWAM/YfYYpXHrnu0H7r46Xuo7FZm1s6Ga2Cut/STtuax5E6NfZ1AFv017X4w==
+"@tryghost/nql@^0.14.0":
+  version "0.14.2"
+  resolved "https://registry.yarnpkg.com/@tryghost/nql/-/nql-0.14.2.tgz#f223cf6c0d38fc494a08aae4a32b839f4fd68062"
+  integrity sha512-oQBtIxtvRy84NZxG4tiwQaebPEU9h2UBYL9STZKTNS4XE11BbL7TFnwMPJ0di8qeoeZJ8kaX7CM7GbyvWVIyVg==
   dependencies:
-    "@tryghost/mongo-knex" "^0.11.2"
-    "@tryghost/mongo-utils" "^0.6.6"
-    "@tryghost/nql-lang" "^0.7.0"
+    "@tryghost/mongo-knex" "^0.13.1"
+    "@tryghost/mongo-utils" "^0.7.1"
+    "@tryghost/nql-lang" "^0.8.2"
     lodash "4.18.1"
     mingo "2.5.3"
 
@@ -580,20 +580,20 @@ graceful-fs@^4.2.4:
   resolved "https://registry.yarnpkg.com/graceful-fs/-/graceful-fs-4.2.11.tgz#4183e4e8bf08bb6e05bbb2f7d2e0c8f712ca40e3"
   integrity sha512-RbJ5/jmFcNNCcDV5o9eTnBLJ/HszWV0P73bc+Ff4nS/rJj+YaS6IGyiOL0VoBYX+l1Wrl3k63h/KrH+nhJ0XvQ==
 
-gscan@^6.7.0:
-  version "6.7.0"
-  resolved "https://registry.yarnpkg.com/gscan/-/gscan-6.7.0.tgz#4c345ef332a3400f1047d1390929ab30eabe8950"
-  integrity sha512-qbddQc0IYGT4M+Bu629seJQ+XpGG1rXxLItkB+UfHDnYNzpHbv58FXFyD0X2soPprInuiWr0pXVlKUQfKYfFuw==
+gscan@^6.8.0:
+  version "6.8.0"
+  resolved "https://registry.yarnpkg.com/gscan/-/gscan-6.8.0.tgz#2c095ab6ec4a81dd3beab5df8845ff3819ffdc0a"
+  integrity sha512-StNHXMb9bnFVeQRH2G4ovnmiz3uFAdSFKC1V6oG12hrNdTX+oXIRKqyxNKq9nDO59T6QYaRDvIkrfcP+WqZiug==
   dependencies:
     "@tryghost/debug" "^2.3.19"
     "@tryghost/errors" "^3.4.5"
-    "@tryghost/nql" "^0.13.4"
+    "@tryghost/nql" "^0.14.0"
     "@tryghost/pretty-cli" "^3.4.1"
     "@tryghost/zip" "^4.0.0"
     chalk "6.0.1"
     handlebars "4.7.10"
     lodash "4.18.1"
-    semver "7.8.5"
+    semver "7.8.6"
     validator "^13.0.0"
 
 handlebars@4.7.10:
@@ -890,10 +890,10 @@ scheduler@^0.28.0:
   resolved "https://registry.yarnpkg.com/scheduler/-/scheduler-0.28.0.tgz#03d3ca348aeaf8b7502f64468f217b27523f9695"
   integrity sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==
 
-semver@7.8.5:
-  version "7.8.5"
-  resolved "https://registry.yarnpkg.com/semver/-/semver-7.8.5.tgz#39b646037dd50c14fb451e7e4cac58ed8b863f69"
-  integrity sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==
+semver@7.8.6:
+  version "7.8.6"
+  resolved "https://registry.yarnpkg.com/semver/-/semver-7.8.6.tgz#67c0cda133a3ceb6f70b803e67625bf969000424"
+  integrity sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==
 
 source-map-js@^1.2.1, source-map-js@^1.2.2:
   version "1.2.2"
