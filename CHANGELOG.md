@@ -1,5 +1,34 @@
 # Changelog
 
+## 5.0.0
+
+Text-to-speech has been removed from the theme and this repository. Posts are plain
+articles again: no audio player, no theme settings, and no synthesis pipeline.
+
+**This is a major release because the feature is gone.** Ghost tolerates the removed
+settings and the old post markers, so the theme installs normally, but anything that
+relied on article audio stops getting it.
+
+### Removed
+
+- **The post audio player.** The `TtsPlayer` island is gone, along with its playback,
+  speed, skip, seek, and MP3-download controls.
+- **The `tts_enabled`, `tts_api_key`, and `tts_audio_host` theme settings.** Values
+  already stored in Ghost are ignored and can be cleared in Ghost Admin.
+- **The `deploy/tts-audio/` pipeline**, its GitHub Actions workflow, the audio ADR, and
+  the audio documentation. The theme no longer reads the `<meta name="sredevops:tts">`
+  marker.
+
+### Upgrade
+
+1. Install the theme as usual.
+2. Posts that still carry a `<meta name="sredevops:tts">` line in their code injection
+   are unaffected because the theme ignores it. Remove the line by hand if you want
+   clean post HTML.
+3. If you deployed the audio pipeline, remove its Kubernetes resources, storage bucket,
+   DNS record, and Ghost webhook separately. Deleting it from this repository does not
+   tear down running infrastructure.
+
 ## 4.0.0
 
 Post audio no longer runs in the reader's browser. Each article is spoken once, by an

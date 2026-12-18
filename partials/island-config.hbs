@@ -24,7 +24,6 @@
 {{json
     siteUrl=@site.url
     locale="es"
-    audioHost=@custom.tts_audio_host
     toc="Índice de contenidos"
     tocCollapse="Colapsar"
     tocExpand="Expandir"
@@ -35,29 +34,11 @@
     openMenu="Abrir menú"
     closeMenu="Cerrar menú"
     readingProgress="Progreso de lectura"
-    ttsPlay="Reproducir"
-    ttsPause="Pausar"
-    ttsStop="Detener"
-    ttsSpeed="Velocidad"
-    ttsBack="Retroceder 10 segundos"
-    ttsForward="Avanzar 10 segundos"
-    ttsSeek="Buscar en el audio"
-    ttsPlayer="Reproductor de audio"
-    ttsDownload="Descargar MP3"
-    ttsDownloading="Generando %done de %total…"
-    ttsDownloaded="Descargado"
-    ttsParts="%cached de %total partes disponibles"
-    ttsUnavailable="Audio no disponible para este artículo"
-    ttsAudioLoading="Cargando audio…"
-    ttsAudioFallback="El audio en streaming no está disponible — usando texto a voz en vivo"
-    ttsError="Error de audio — no se pudo reproducir"
-    ttsGenerating="Generando audio…"
 }}
 {{else match locale "=" "br"}}
 {{json
     siteUrl=@site.url
     locale="br"
-    audioHost=@custom.tts_audio_host
     toc="Sumário"
     tocCollapse="Colapsar"
     tocExpand="Expandir"
@@ -68,29 +49,11 @@
     openMenu="Abrir menu"
     closeMenu="Fechar menu"
     readingProgress="Progresso de leitura"
-    ttsPlay="Reproduzir"
-    ttsPause="Pausar"
-    ttsStop="Parar"
-    ttsSpeed="Velocidade"
-    ttsBack="Retroceder 10 segundos"
-    ttsForward="Avançar 10 segundos"
-    ttsSeek="Buscar no áudio"
-    ttsPlayer="Reprodutor de áudio"
-    ttsDownload="Baixar MP3"
-    ttsDownloading="Gerando %done de %total…"
-    ttsDownloaded="Baixado"
-    ttsParts="%cached de %total partes disponíveis"
-    ttsUnavailable="Áudio indisponível para este artigo"
-    ttsAudioLoading="Carregando áudio…"
-    ttsAudioFallback="O áudio em streaming não está disponível — usando texto para fala ao vivo"
-    ttsError="Erro de áudio — não foi possível reproduzir"
-    ttsGenerating="Gerando áudio…"
 }}
 {{else}}
 {{json
     siteUrl=@site.url
     locale=@site.locale
-    audioHost=@custom.tts_audio_host
     toc=(t "Table of Contents")
     tocCollapse=(t "Collapse")
     tocExpand=(t "Expand")
@@ -101,23 +64,6 @@
     openMenu=(t "Open menu")
     closeMenu=(t "Close menu")
     readingProgress=(t "Reading progress")
-    ttsPlay=(t "Play")
-    ttsPause=(t "Pause")
-    ttsStop=(t "Stop")
-    ttsSpeed=(t "Speed")
-    ttsBack=(t "Back 10 seconds")
-    ttsForward=(t "Forward 10 seconds")
-    ttsSeek=(t "Seek")
-    ttsPlayer=(t "Audio player")
-    ttsDownload=(t "Download MP3")
-    ttsDownloading=(t "Generating %done of %total…")
-    ttsDownloaded=(t "Downloaded")
-    ttsParts=(t "%cached of %total parts available")
-    ttsUnavailable=(t "Audio unavailable for this article")
-    ttsAudioLoading=(t "Loading audio…")
-    ttsAudioFallback=(t "Streaming audio is unavailable — using live text-to-speech")
-    ttsError=(t "Audio error — could not play")
-    ttsGenerating=(t "Generating audio…")
 }}
 {{/match}}
 </script>
