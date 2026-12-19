@@ -461,9 +461,6 @@ authoritative settings table.
 |--------|------|---------|-------|-------------|
 | `show_search` | Boolean | `true` | site-wide | Show a search icon in the main navigation |
 | `show_login` | Boolean | `true` | site-wide | Show a sign-in link in the main navigation |
-| `tts_enabled` | Boolean | `true` | Post | Show the article audio player on posts |
-| `tts_api_key` | Text | *(empty)* | Post | Google TTS fallback key for posts without audio yet |
-| `tts_audio_host` | Text | `https://audio.sredevops.org` | Post | Origin serving pre-generated audio; empty disables it |
 
 ### Featured hero
 
@@ -493,110 +490,6 @@ only picks the file.
 > Fixtures still hold a golden from the previous design, where the hero was chosen by a
 > separate query. Re-capture against a seeded Ghost (`yarn fixtures:capture`,
 > `yarn fixtures:normalize`) and review the diff before promoting.
-
-### Article audio (pre-generated, Kokoro)
-
-With `tts_enabled` on (the default), posts render the `TtsPlayer` island above the article: a
-miniplayer with play/pause, back/forward 10 seconds, stop, a timebar with elapsed and
-remaining time, 0.5×–2× speed, and **Download MP3**. The controls appear only once someone
-presses play. Pages do not get a player.
-
-**Download MP3** links straight at the stored object: the file is already on the CDN, so a
-download costs nothing and takes no time. The saved name (`<slug>-<lang>.mp3`) comes from
-the object's `Content-Disposition` header, because browsers ignore a `download` attribute
-on a cross-origin URL.
-
-**The audio is not synthesised in the reader's browser.** Each published post is spoken
-once, server-side, by an open-weight local model
-([Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), Apache-2.0), stored in a Google
-Cloud Storage bucket and served from **`https://audio.sredevops.org`**. The player streams
-that one file, so seeking is native, the duration is exact, and a listen costs nothing.
-
-How the page finds the file: the synthesis job writes a single marker line into the post's
-**code injection** (Settings → Post → Code injection, *Footer*):
-
-```html
-<meta name="sredevops:tts" content='{"v":1,"hash":"…","file":"https://audio.sredevops.org/audio/<post>/<hash>.mp3",…}'>
-```
-
-`{{ghost_foot}}` renders that inside `<body>` ([partials/shell.hbs](partials/shell.hbs)),
-and the island reads it with `document.querySelector('meta[name="sredevops:tts"]')`. Do not
-edit or delete it by hand: it is rewritten on every regeneration, and removing it makes the
-post fall back to Cloud TTS (see below).
-
-The same voice family is used in each collection, selected from the post's locale tag:
-
-| Locale tag | Kokoro voice | espeak-ng language | Notes |
-|-----------|--------------|--------------------|-------|
-| `en` | `af_heart` | `en-us` | American English, highest-graded voice in the release |
-| `es` | `ef_dora` | `es` | Spanish, 0.98× speed |
-| `br` | `pf_dora` | `pt-br` | Brazilian Portuguese (`pt-br`, not `pt`), 0.98× speed |
-
-A post gets audio only when it carries **exactly one** of those tags. A post with no tag,
-or with two, is skipped rather than guessed: the voice follows the tag, not the template,
-so a `custom-br.hbs` post must also be tagged `br`.
-
-#### The pipeline
-
-The pipeline lives beside the theme in [`deploy/tts-audio/`](deploy/tts-audio/README.md) —
-outside the theme package, and refused by `scripts/ship-manifest.mjs` if it ever tried to
-ship. It is **not** deployed by this repository's CI; see the runbook for the commands.
-
-```
-Ghost webhook (post.added / post.published.edited / post.unpublished / post.deleted)
-  → https://<TTS_HOST>/ghost  → API Gateway / HTTPRoute → tts-webhook (Deployment)
-        verifies the signature, decides, creates a Job — answers 202 in milliseconds
-  → Job tts-worker
-        1. reads the post (Admin API; the public <url>.md without a key)
-        2. extracts the text the reader would hear
-        3. hashes text + voice + speed; stops if the marker already matches
-        4. synthesises with Kokoro, encodes one MP3 (ffmpeg, ID3 + duration header)
-        5. uploads audio/<post-id>/<hash>.mp3 to GCS (immutable Cache-Control)
-        6. writes the marker into the post's code injection
-```
-
-Each language is phonemised with **espeak-ng** and then spoken by the same ONNX model.
-That detail is not incidental: `kokoro-js`, the usual JS wrapper, only ships English
-voice names and an English-only phonemizer, so it cannot produce `es` or `br` audio at all
-— it throws on `ef_dora` and hard-codes `language = "en"`. The worker therefore calls the
-model directly (`deploy/tts-audio/worker/src/tts.mjs` explains the three steps). Measured
-throughput is **~8 characters per second of CPU** on 2 vCPUs, plus ~10 s of model load per
-job; see the runbook for how the job is sized.
-
-The image is published to **GHCR** (`ghcr.io/sredevopsorg/sredevopsorg-ghost-theme/tts-audio-runner`,
-tagged with the commit SHA) by [.github/workflows/tts-audio-ci.yaml](.github/workflows/tts-audio-ci.yaml).
-DNS for `audio.sredevops.org` is a proxy record in **Cloudflare** pointing at the bucket;
-Cloudflare manages DNS only — reads and writes are GCS.
-
-#### Fallback: Google Cloud TTS
-
-A post with no marker — a new post in the seconds between publish and the job finishing, a
-post whose audio was deleted, or one whose marker names a host the theme does not trust —
-falls back to **the old browser-direct Cloud TTS path**, unchanged: the article text is read
-from `.gh-content`, chunked, and synthesised per chunk behind `tts_api_key`. It is a real
-fallback and it bills like one, per listener. The chunking rules in
-[assets/js/lib/tts.js](assets/js/lib/tts.js) still apply there only.
-
-To enable it, create a **Google Cloud API key** restricted to *Cloud Text-to-Speech API*
-and to the *Websites* `https://www.sredevops.org/*` and `http://localhost:2368/*`, then paste
-it into **Ghost Admin → Settings → Design → Theme → `tts_api_key`**. The key is embedded in
-the post HTML and is therefore public; treat it as such, keep the project on a low quota,
-and rotate it if the bill moves.
-
-Leaving `tts_api_key` empty is fine once the archive has audio: pre-generated files need no
-key at all. A post with **neither** a marker nor a key renders a single disabled
-"unavailable" button, and the article is unaffected.
-
-#### Reading the text
-
-The job extracts text with the same rules the browser fallback uses — `pre`, `code`,
-tables, `nav` and scripts dropped; a space after every block element so `<li>uno</li><li>dos</li>`
-does not read as "unodoss"; the feature-image caption skipped when it repeats the excerpt —
-plus normalisation the browser never needed: entities decoded, typographic quotes
-straightened and soft hyphens removed. Sentences are split on the same boundaries as
-[assets/js/lib/tts.js](assets/js/lib/tts.js) and terminated, which is what gives the model
-natural pauses and keeps regeneration deterministic. There is no byte cap: the 5000-byte
-and 610-byte Cloud TTS limits only matter on the fallback path.
 
 ### Image Size Presets
 

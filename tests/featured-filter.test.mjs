@@ -138,13 +138,11 @@ test("the featured_* theme settings no longer exist", () => {
 
 test("the shipped custom settings keep their keys and GScan's limits", () => {
   // Append-only list: a new feature adds its keys here, and a removed setting must not
-  // come back. `featured_*` stays out (see the test above).
+  // come back. `featured_*` stays out (see the test above); `tts_*` was removed with the
+  // text-to-speech feature.
   assert.deepEqual(Object.keys(custom).sort(), [
     "show_login",
     "show_search",
-    "tts_api_key",
-    "tts_audio_host",
-    "tts_enabled",
   ]);
   for (const [key, setting] of Object.entries(custom)) {
     if (setting.description) {
