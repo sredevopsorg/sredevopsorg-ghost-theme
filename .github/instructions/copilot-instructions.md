@@ -5,6 +5,9 @@ server; Vite 8 builds the CSS/JS and React islands add interactivity only where 
 declares a mount point. Tailwind CSS v4 runs through `@tailwindcss/vite`; there is no
 `tailwind.config.js`, PostCSS pipeline, or Gulp build.
 
+`AGENTS.md` is the authoritative operational guide. This file is a short orientation for
+Copilot and must be updated alongside it when commands, invariants or workflows change.
+
 ## Commands
 
 Use Yarn 1 for this repo. `package.json` pins `yarn@1.22.22` and requires Node 24.
@@ -68,8 +71,8 @@ fixture checks are local-only and need a seeded Ghost.
 3. **Partial arguments do not survive `{{#post}}`, `{{#page}}`, `{{#get}}` or
    `{{#foreach}}`.** Pass `locale` at the partial's top level or as a literal.
 4. **Custom settings are append-only.** Keys are `snake_case`; never rename
-   `show_search`, `show_login` or the `featured_*` keys. Keep
-   every setting used and descriptions under 100 characters.
+   `show_search` or `show_login`. The old `featured_*` and `tts_*` settings were removed
+   with their features. Keep every setting used and descriptions under 100 characters.
 5. **Image sizes are theme-defined.** A `{{img_url size="..."}}` must match a key in
    `config.image_sizes`.
 6. **Locale tags**: exactly one of `en`, `es`, `br` per post. `hash-*` tags are legacy

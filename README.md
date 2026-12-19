@@ -1,4 +1,4 @@
-# SREDevOps.org Ghost Theme (v3)
+# SREDevOps.org Ghost Theme
 
 > **Ghost 6 theme** for [SREDevOps.org](https://www.sredevops.org) — multi-locale, Tailwind CSS v4 built with Vite, React islands where interactivity is needed, light and dark palettes, and tag-based language filtering. No third-party requests.
 
@@ -104,6 +104,7 @@ The locale collections carry `data: tag.<locale>`, so their templates get the ta
 - [Testing & Validation](#-testing--validation)
 - [Deployment](#-deployment)
 - [Known limitations](#-known-limitations)
+- [Documentation](#-documentation)
 - [Contributing](#-contributing)
 - [License](#-license)
 
@@ -597,6 +598,26 @@ Older archives in `dist/` are preserved for rollback. The full sequence, includi
 smoke-test afterwards and how to roll back, is in
 [docs/release-checklist.md](docs/release-checklist.md).
 
+### Publishing a release
+
+GitHub releases are published by [`.github/workflows/release.yaml`](.github/workflows/release.yaml).
+The `v*` tag ruleset requires signed tags, so the workflow creates the tag through
+GitHub's API, which signs it.
+
+Once the version is declared in `package.json`, has a matching `CHANGELOG.md` section,
+and is merged to `main`, dispatch the workflow with the version without its leading `v`:
+
+```bash
+gh workflow run release.yaml --ref main -f version=X.Y.Z
+gh run watch
+```
+
+The workflow checks the version, runs `yarn verify`, rebuilds and validates the archive,
+creates the signed `vX.Y.Z` tag, and publishes the release with the ZIP attached and the
+matching changelog section as its notes. Prefer this over local tagging; see
+[docs/release-checklist.md](docs/release-checklist.md) for the full sequence and
+post-release checks.
+
 ### Lighthouse audits
 
 These are targets, not CI gates:
@@ -636,10 +657,10 @@ Ghost never runs a build, so the archive must already contain the compiled asset
 
 ### Option 2: GitHub Actions (Recommended)
 
-This repo includes a [Deploy Ghost Theme Action](.github/workflows/deploy-theme.yaml) that:
-
-- Builds theme assets (`yarn build`) before deploying
-- Deploys via the Ghost Admin API (triggered manually via `workflow_dispatch`)
+This repo includes a [Deploy Ghost Theme Action](.github/workflows/deploy-theme.yaml) that
+is triggered manually with `workflow_dispatch` and only runs for the `ngeorger` account.
+It runs GScan and the unit tests, packages the validated archive, and uploads that archive
+through the Ghost Admin API.
 
 Configure secrets:
 
@@ -674,6 +695,19 @@ Configure secrets:
 - **Fixture checks are local-only.** They need a seeded Ghost.
 - **`yarn dev` watches assets, not Ghost.** Ghost caches compiled templates; restart it
   after editing `.hbs` files.
+
+---
+
+## 📚 Documentation
+
+| Document | What it covers |
+| --- | --- |
+| [`AGENTS.md`](AGENTS.md) | Operational guide and repository invariants for AI coding agents |
+| [`docs/release-checklist.md`](docs/release-checklist.md) | Release, packaging, smoke-test and rollback runbook |
+| [`docs/adr/`](docs/adr/) | Architecture decision records for the islands/Vite build, theming and hero |
+| [`docs/v3-roadmap.md`](docs/v3-roadmap.md) | Historical v3 build-out plan and phase notes |
+| [`tests/fixtures/README.md`](tests/fixtures/README.md) | Local Ghost setup and golden HTML fixture workflow |
+| [`CHANGELOG.md`](CHANGELOG.md) | Release history, upgrade notes and GitHub release notes source |
 
 ---
 

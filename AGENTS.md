@@ -85,6 +85,19 @@ Rules of thumb:
 Build outputs and ignored paths: `assets/built/`, `dist/`, `node_modules/`,
 `tests/fixtures/raw/`, `tests/fixtures/current/`, and `.env`.
 
+## Documentation map
+
+| Document | Authority |
+| --- | --- |
+| `README.md` | User-facing source of truth for installation, configuration, locales and deployment |
+| `AGENTS.md` | This operational guide: commands, invariants and pitfalls for agents |
+| `.github/instructions/copilot-instructions.md` | Short Copilot orientation; keep it aligned with this file, which wins on disagreement |
+| `docs/release-checklist.md` | Release runbook and the procedure to follow when cutting a release |
+| `docs/adr/` | Architecture decisions and their historical trade-offs |
+| `docs/v3-roadmap.md` | Historical v3 plan; not the current workflow |
+| `tests/fixtures/README.md` | Local Ghost setup and fixture workflow |
+| `CHANGELOG.md` | Release history and the source of GitHub release notes |
+
 ## Architecture contracts
 
 ### Rendering and locales
@@ -213,8 +226,10 @@ Build outputs and ignored paths: `assets/built/`, `dist/`, `node_modules/`,
   `yarn verify`, rebuilds the archive from the tagged commit and publishes the release
   with the changelog section as notes. Do not push unsigned tags by hand.
 - Do not trigger the `release` or `deploy-theme` workflows, create tags, or publish
-  releases unless explicitly asked. That workflow is `workflow_dispatch` and restricted to the
-  `ngeorger` account; it needs `GHOST_API_URL` and `GHOST_ADMIN_API_KEY` secrets.
+  releases unless explicitly asked. `release` is `workflow_dispatch` and uses the
+  workflow's `GITHUB_TOKEN`; `deploy-theme` is also `workflow_dispatch`, restricted to
+  the `ngeorger` account, and needs the `GHOST_API_URL` and `GHOST_ADMIN_API_KEY`
+  secrets.
 - `main` is protected. Work on a feature branch and open a PR; never force-push or bypass
   branch protection.
 
@@ -247,10 +262,9 @@ Build outputs and ignored paths: `assets/built/`, `dist/`, `node_modules/`,
 
 **Documentation change**
 
-`README.md` is authoritative for users; `docs/adr/` records decisions;
-`docs/release-checklist.md` is the release runbook; `tests/fixtures/README.md` covers
-the local Ghost setup; `docs/v3-roadmap.md` is historical context. Update the relevant
-document when behavior, commands or settings change, and keep `AGENTS.md` in sync.
+Use the documentation map above to choose the owning file. Update the affected document
+when behavior, commands, settings or workflows change, and keep `AGENTS.md` and
+`.github/instructions/copilot-instructions.md` aligned with the code and README.
 
 ## Avoid
 
