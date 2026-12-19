@@ -35,11 +35,11 @@ used to compare two stale captures and report a false "All fixtures match".
 
 ## 3. Version and changelog
 
-- `package.json` → `version` (the theme's own version, which Ghost shows). This release is
-  **3.2.2**.
+- `package.json` → `version` (the theme's own version, which Ghost shows). This is the
+  value the release workflow checks against; it must be on `main` before the release.
 - `CHANGELOG.md` → an entry for that version. Say what a *user* has to do, not what the
   commits did.
-- Commit both on the release branch, then merge the release branch into `main`.
+- Commit both on the release branch, then merge it into `main` through a PR.
 - If any asset source or `package.json` changed after the verify step, rerun
   `yarn verify` before packaging so the generated manifest partials and the archive agree.
 
@@ -56,11 +56,12 @@ Previous archives in `dist/` are deliberately preserved for rollback.
 
 ## 5. Release
 
-1. Merge the release branch into `main`.
-2. Tag it **and publish the release** with the [`release` workflow](../.github/workflows/release.yaml):
+1. Confirm the release commit is on `main` and the checks are green.
+2. Publish the release with the [`release` workflow](../.github/workflows/release.yaml),
+   which creates the signed tag:
 
    ```bash
-   gh workflow run release.yaml --ref main -f version=3.6.0
+   gh workflow run release.yaml --ref main -f version=X.Y.Z
    gh run watch        # or: gh run list --workflow=release.yaml
    ```
 
@@ -74,7 +75,15 @@ Previous archives in `dist/` are deliberately preserved for rollback.
    Signing the tag locally instead is fine if your machine has the key: `git tag -s
    v<version> -m "v<version>" && git push origin v<version>`, then attach the archive to
    the release by hand.
-3. Upload the archive in Ghost admin (**Settings → Design → Change theme → Upload**), or
+3. Verify the published result:
+
+   ```bash
+   gh release view vX.Y.Z --json url,tagName,isDraft,isPrerelease,assets
+   ```
+
+   The release is not a draft or pre-release, the tag's signature is verified by GitHub,
+   and the attached asset is `sredevopsorg-ghost-theme-X.Y.Z.zip`.
+4. Upload that archive in Ghost admin (**Settings → Design → Change theme → Upload**), or
    to the marketplace. The `deploy-theme` workflow does the same thing on demand
    (`workflow_dispatch`): it builds, checks, packages, and hands that archive to the
    deploy action — the same file, not a second packaging path.

@@ -1,8 +1,9 @@
 # v3 roadmap — React islands on a Vite pipeline
 
-> **Historical plan.** The v3 work described here has shipped (v3.0.0 and later; the current
-> release is 3.2.1). The branch model, phase checklist and "main is frozen" notes below
-> describe the build-out, not the current workflow. For current commands see
+> **Historical plan.** The v3 work described here has shipped (v3.0.0 and later; see
+> [`package.json`](../package.json) and [`CHANGELOG.md`](../CHANGELOG.md) for the current
+> version). The branch model, phase checklist and "main is frozen" notes below describe
+> the build-out, not the current workflow. For current commands see
 > [README.md](../README.md) and [release-checklist.md](release-checklist.md).
 
 Companion to [ADR 0001](adr/0001-v3-react-islands-and-vite.md). This file is the working plan:
